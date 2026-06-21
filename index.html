@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Dental Tools for Students and Dentists | Dental Tools Hub</title>
+    <meta name="description" content="Access free interactive dental tools, including FDI/Universal tooth numbering chart, dental eruption age calculator, clinical BMI calculator, appointment reminder generator, and medical history form.">
+    <meta name="keywords" content="dental tools, tooth chart, fdi tooth numbering, dental eruption calculator, dental student, dentist calculator, medical history form">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#0284c7">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%230284c7%22><path d=%22M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z%22/></svg>">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="nav-container">
+            <a href="./index.html" class="logo">
+                <svg viewBox="0 0 512 512">
+                    <path d="M400 96c-18.4 0-33.8 11.2-41.5 27.2C338.9 108.6 308.2 96 272 96c-37.4 0-68.9 13.4-88.7 39.5-19.8-26.1-51.3-39.5-88.7-39.5-36.2 0-66.9 12.6-86.5 27.2C0.4 107.2-1.5 96-1.5 96v20.4c0 98.2 46.9 157.9 126.7 186.2 19 6.7 39.3 10.1 59.8 10.1 27.3 0 54.3-6.1 79-18.1v76.8c0 14.7 8.3 28.1 21.6 34.8l64 32c5.8 2.9 12.1 4.4 18.4 4.4 6.3 0 12.6-1.5 18.4-4.4l64-32c13.3-6.7 21.6-20.1 21.6-34.8v-76.8c24.7 12 51.7 18.1 79 18.1 20.5 0 40.8-3.4 59.8-10.1 79.8-28.3 126.7-88 126.7-186.2V96S513.6 107.2 400 96z"/>
+                </svg>
+                <span class="lang-en">Dental Tools Hub</span>
+                <span class="lang-ar">مركز أدوات الأسنان</span>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links">
+                <li>
+                    <a href="./index.html" class="nav-link active">
+                        <span class="lang-en">Home</span>
+                        <span class="lang-ar">الرئيسية</span>
+                    </a>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">
+                        <span class="lang-en">Dental Tools</span>
+                        <span class="lang-ar">أدوات الأسنان</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a href="./chart.html" class="dropdown-item">
+                                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2z"/></svg>
+                                <span class="lang-en">Tooth Numbering Chart</span>
+                                <span class="lang-ar">مخطط ترقيم الأسنان</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./eruption.html" class="dropdown-item">
+                                <svg viewBox="0 0 24 24"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg>
+                                <span class="lang-en">Dental Eruption Calculator</span>
+                                <span class="lang-ar">حاسبة بزوغ الأسنان</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./bmi.html" class="dropdown-item">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                                <span class="lang-en">BMI Calculator</span>
+                                <span class="lang-ar">حاسبة كتلة الجسم</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./reminder.html" class="dropdown-item">
+                                <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+                                <span class="lang-en">Appointment Reminder</span>
+                                <span class="lang-ar">تذكير المواعيد</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./medical-form.html" class="dropdown-item">
+                                <svg viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                                <span class="lang-en">Medical History Form</span>
+                                <span class="lang-ar">نموذج التاريخ الطبي</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="./blog.html" class="nav-link">
+                        <span class="lang-en">Blog</span>
+                        <span class="lang-ar">المدونة</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="./about.html" class="nav-link">
+                        <span class="lang-en">About</span>
+                        <span class="lang-ar">من نحن</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="./contact.html" class="nav-link">
+                        <span class="lang-en">Contact</span>
+                        <span class="lang-ar">اتصل بنا</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-actions">
+                <!-- Language Switcher Selector -->
+                <select id="lang-switcher" class="lang-switcher-select" aria-label="Select Language">
+                    <option value="en">EN</option>
+                    <option value="ar">AR</option>
+                </select>
+
+                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Light/Dark Theme">
+                    <svg class="moon-icon" viewBox="0 0 24 24">
+                        <path d="M12.3 22h-.1c-5.5 0-10-4.5-10-10 0-4.8 3.5-9 8.3-9.9.5-.1 1 .3.9.8-.1.5-.6.9-1.1.8-3.7.4-6.4 3.7-6.1 7.5.3 3.4 3 6.1 6.4 6.4 3.8.3 7.1-2.4 7.5-6.1-.1-.5.3-1 .8-1.1.5-.1.9.3.8.9-.9 4.8-5.1 8.3-9.9 8.3z"/>
+                    </svg>
+                    <svg class="sun-icon" viewBox="0 0 24 24">
+                        <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.01c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- AdSense Leaderboard Placeholder -->
+    <div class="container no-print">
+        <div class="ad-leaderboard">
+            <span>
+                <span class="lang-en">Advertisement</span>
+                <span class="lang-ar">إعلان</span>
+            </span>
+            <span class="lang-en">Responsive Leaderboard Banner (728x90)</span>
+            <span class="lang-ar">راية إعلانية متجاوبة (728x90)</span>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main>
+        <section class="hero animate-fade-in">
+            <div class="container">
+                <h1>
+                    <span class="lang-en">Free Dental Tools for Students and Dentists</span>
+                    <span class="lang-ar">أدوات مجانية لطلاب وأطباء الأسنان</span>
+                </h1>
+                <p>
+                    <span class="lang-en">Welcome to Dental Tools Hub. We offer interactive, clinical calculators, tooth numbering layouts, and student resources. Designed for learning, patient coordination, and clinic efficiency.</span>
+                    <span class="lang-ar">مرحباً بكم في مركز أدوات الأسنان. نقدم حاسبات سريرية تفاعلية، ومخططات لترقيم الأسنان، ومصادر دراسية للطلاب. صممت خصيصاً لتسهيل التعليم وتنسيق شؤون المرضى ورفع كفاءة العيادات.</span>
+                </p>
+                <div class="hero-ctas">
+                    <a href="#featured-tools" class="btn btn-primary">
+                        <span class="lang-en">Explore Tools</span>
+                        <span class="lang-ar">استكشف الأدوات</span>
+                    </a>
+                    <a href="./blog.html" class="btn btn-secondary">
+                        <span class="lang-en">Read Dental Blog</span>
+                        <span class="lang-ar">اقرأ المدونة</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Tools Section -->
+        <section id="featured-tools" class="container animate-fade-in" style="margin-top: 4rem;">
+            <div class="section-title-wrap">
+                <h2 class="section-title">
+                    <span class="lang-en">Clinical & Educational Tools</span>
+                    <span class="lang-ar">الأدوات السريرية والتعليمية</span>
+                </h2>
+                <p class="section-subtitle">
+                    <span class="lang-en">Interactive, easy-to-use digital assistants for dental practice and university study.</span>
+                    <span class="lang-ar">مساعدون رقميون تفاعليون وسهلوا الاستخدام لممارسة طب الأسنان والدراسة الأكاديمية.</span>
+                </p>
+            </div>
+
+            <div class="grid-3">
+                <!-- Tool 1: Tooth numbering -->
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2z"/></svg>
+                    </div>
+                    <h3>
+                        <span class="lang-en">Tooth Numbering Chart</span>
+                        <span class="lang-ar">مخطط ترقيم الأسنان</span>
+                    </h3>
+                    <p>
+                        <span class="lang-en">An interactive digital jaw chart displaying tooth systems. Instantly toggle between FDI and Universal numbering systems, clicking teeth for anatomical names.</span>
+                        <span class="lang-ar">مخطط فك رقمي تفاعلي يعرض أنظمة ترقيم الأسنان. تنقل فوراً بين نظام FDI والنظام العالمي (Universal)، واضغط على الأسنان لمعرفة أسمائها التشريحية.</span>
+                    </p>
+                    <a href="./chart.html" class="btn btn-outline btn-sm">
+                        <span class="lang-en">Launch Tool</span>
+                        <span class="lang-ar">تشغيل الأداة</span>
+                    </a>
+                </div>
+
+                <!-- Tool 2: Eruption calculator -->
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg>
+                    </div>
+                    <h3>
+                        <span class="lang-en">Dental Eruption Calculator</span>
+                        <span class="lang-ar">حاسبة بزوغ الأسنان</span>
+                    </h3>
+                    <p>
+                        <span class="lang-en">Predict expected tooth eruptions. Enter a child or adult's age to visually track primary and permanent dentition eruption sequences and dental development stages.</span>
+                        <span class="lang-ar">توقع مواعيد بزوغ الأسنان. أدخل عمر الطفل أو البالغ لتتبع تسلسل بزوغ الأسنان اللبنية والدائمة ومراحل تطور الأسنان بصرياً.</span>
+                    </p>
+                    <a href="./eruption.html" class="btn btn-outline btn-sm">
+                        <span class="lang-en">Launch Tool</span>
+                        <span class="lang-ar">تشغيل الأداة</span>
+                    </a>
+                </div>
+
+                <!-- Tool 3: BMI calculator -->
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                    </div>
+                    <h3>
+                        <span class="lang-en">BMI Calculator for Dental Patients</span>
+                        <span class="lang-ar">حاسبة كتلة الجسم لمرضى الأسنان</span>
+                    </h3>
+                    <p>
+                        <span class="lang-en">Calculate BMI instantly for clinical assessment. Explores systemic connections between body mass indices, periodontal disease risks, and local anesthetic dosages.</span>
+                        <span class="lang-ar">احسب مؤشر كتلة الجسم فوراً للتقييم السريري. استكشف الروابط الجهازية بين مؤشرات كتلة الجسم ومخاطر أمراض اللثة وجرعات التخدير الموضعي الآمنة.</span>
+                    </p>
+                    <a href="./bmi.html" class="btn btn-outline btn-sm">
+                        <span class="lang-en">Launch Tool</span>
+                        <span class="lang-ar">تشغيل الأداة</span>
+                    </a>
+                </div>
+
+                <!-- Tool 4: Reminder Generator -->
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+                    </div>
+                    <h3>
+                        <span class="lang-en">Appointment Reminder</span>
+                        <span class="lang-ar">تذكير المواعيد</span>
+                    </h3>
+                    <p>
+                        <span class="lang-en">Generate professional, patient-friendly reminder templates. Personalize appointment times, clinic names, and send reminders directly via clipboard copy or WhatsApp.</span>
+                        <span class="lang-ar">أنشئ قوالب تذكير احترافية وودية للمرضى. قم بتخصيص أوقات المواعيد وأسماء العيادات وأرسل التذكيرات مباشرة عبر النسخ السريع أو تطبيق واتساب.</span>
+                    </p>
+                    <a href="./reminder.html" class="btn btn-outline btn-sm">
+                        <span class="lang-en">Launch Tool</span>
+                        <span class="lang-ar">تشغيل الأداة</span>
+                    </a>
+                </div>
+
+                <!-- Tool 5: Medical History Form -->
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                    </div>
+                    <h3>
+                        <span class="lang-en">Medical History Form</span>
+                        <span class="lang-ar">نموذج التاريخ الطبي للمريض</span>
+                    </h3>
+                    <p>
+                        <span class="lang-en">A dynamic clinic form covering chief complaints, active conditions, and medicine logs. Generates styled PDF records and handles clean physical printing overrides.</span>
+                        <span class="lang-ar">نموذج طبي تفاعلي يغطي الشكاوى الرئيسية والأمراض والأدوية النشطة. يتيح طباعة ورقية منسقة للملفات الطبية وحفظها كملف PDF.</span>
+                    </p>
+                    <a href="./medical-form.html" class="btn btn-outline btn-sm">
+                        <span class="lang-en">Launch Tool</span>
+                        <span class="lang-ar">تشغيل الأداة</span>
+                    </a>
+                </div>
+
+                <!-- Premium Placeholder -->
+                <div class="card premium-placeholder">
+                    <span class="premium-badge">
+                        <span class="lang-en">Soon</span>
+                        <span class="lang-ar">قريباً</span>
+                    </span>
+                    <div class="card-icon" style="background-color: rgba(245, 158, 11, 0.1); color: var(--color-warning);">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                    </div>
+                    <h3>
+                        <span class="lang-en">Interactive 3D Teeth Atlas</span>
+                        <span class="lang-ar">أطلس الأسنان التفاعلي ثلاثي الأبعاد</span>
+                    </h3>
+                    <p>
+                        <span class="lang-en">A premium placeholder. In the next release, explore a fully rotatable, interactive 3D model of individual tooth anatomy, showing dentin, pulp chambers, and nerves.</span>
+                        <span class="lang-ar">أداة مميزة قادمة. في التحديث القادم، استكشف نموذجاً ثلاثي الأبعاد تفاعلياً لتشريح السن، يوضح طبقة العاج، وحجرة العصب والأوعية الدموية.</span>
+                    </p>
+                    <button class="btn btn-secondary btn-sm" disabled style="cursor: not-allowed; opacity: 0.6;">
+                        <span class="lang-en">Premium Tool</span>
+                        <span class="lang-ar">أداة مميزة</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Affiliate Product Recommendation Shelf -->
+        <section class="container no-print">
+            <div class="affiliate-section">
+                <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; text-align: center;">
+                    <span class="lang-en">Recommended Dental Study Aids & Supplies</span>
+                    <span class="lang-ar">أدوات ومستلزمات دراسية موصى بها لطلبة الأسنان</span>
+                </h3>
+                <p style="color: var(--text-muted); text-align: center; font-size: 0.95rem; margin-bottom: 2rem;">
+                    <span class="lang-en">Top-rated tools and educational books to support your dental journey.</span>
+                    <span class="lang-ar">أفضل الأدوات والكتب المرجعية لمساعدتك في مسيرتك الأكاديمية والعملية.</span>
+                </p>
+                
+                <div class="affiliate-grid">
+                    <!-- Product 1 -->
+                    <div class="affiliate-card">
+                        <div class="affiliate-img">
+                            <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5.89 12.55L12 15.89l6.11-3.34c.66-.36.89-1.1.53-1.76-.36-.66-1.1-.89-1.76-.53L12 12.94 7.12 10.27c-.66-.36-1.4-.13-1.76.53-.36.66-.13 1.4.53 1.75z"/></svg>
+                        </div>
+                        <h4>
+                            <span class="lang-en">Standard Dental Typodont Study Model</span>
+                            <span class="lang-ar">مجسم دراسة أسنان قياسي (Typodont)</span>
+                        </h4>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+                            <span class="lang-en">Removable teeth for restorative practice.</span>
+                            <span class="lang-ar">أسنان قابلة للإزالة للتدريب على الحشو والترميم.</span>
+                        </p>
+                        <div class="affiliate-price">$34.99</div>
+                        <a href="#" class="btn btn-outline btn-sm btn-primary" onclick="alert('This link goes to Amazon affiliate network in a live environment!'); return false;">
+                            <span class="lang-en">View on Amazon</span>
+                            <span class="lang-ar">عرض على أمازون</span>
+                        </a>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="affiliate-card">
+                        <div class="affiliate-img">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                        </div>
+                        <h4>
+                            <span class="lang-en">Medical Dental Loupes 3.5X with LED Lamp</span>
+                            <span class="lang-ar">عدسات تكبير طبية للأسنان 3.5X مع إضاءة LED</span>
+                        </h4>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+                            <span class="lang-en">High magnification glasses with head light.</span>
+                            <span class="lang-ar">نظارات تكبير عالية الدقة مزودة بمصباح رأس.</span>
+                        </p>
+                        <div class="affiliate-price">$129.99</div>
+                        <a href="#" class="btn btn-outline btn-sm btn-primary" onclick="alert('This link goes to Amazon affiliate network in a live environment!'); return false;">
+                            <span class="lang-en">View on Amazon</span>
+                            <span class="lang-ar">عرض على أمازون</span>
+                        </a>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="affiliate-card">
+                        <div class="affiliate-img">
+                            <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/></svg>
+                        </div>
+                        <h4>
+                            <span class="lang-en">Wheeler's Dental Anatomy & Occlusion</span>
+                            <span class="lang-ar">كتاب تشريح الأسنان وعلاقات الإطباق لويلر</span>
+                        </h4>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+                            <span class="lang-en">The ultimate textbook reference guide.</span>
+                            <span class="lang-ar">الكتاب الأكاديمي المرجعي الأساسي لجميع الطلاب.</span>
+                        </p>
+                        <div class="affiliate-price">$89.00</div>
+                        <a href="#" class="btn btn-outline btn-sm btn-primary" onclick="alert('This link goes to Elsevier affiliate network in a live environment!'); return false;">
+                            <span class="lang-en">View on Amazon</span>
+                            <span class="lang-ar">عرض على أمازون</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter subscription -->
+        <section class="container no-print">
+            <div class="newsletter-banner">
+                <h2>
+                    <span class="lang-en">Stay Updated on New Dental Resources</span>
+                    <span class="lang-ar">ابقَ على اطلاع على آخر الموارد الأكاديمية</span>
+                </h2>
+                <p>
+                    <span class="lang-en">Subscribe to our newsletter for dental study tips, clinical guides, and product updates.</span>
+                    <span class="lang-ar">اشترك بنشرتنا البريدية للحصول على نصائح المذاكرة، والأدلة السريرية، وتحديثات الأدوات.</span>
+                </p>
+                <form id="newsletter-form" class="newsletter-form">
+                    <input type="email" placeholder="dentist@example.com / البريد الإلكتروني" required aria-label="Newsletter email input">
+                    <button type="submit" class="btn btn-primary">
+                        <span class="lang-en">Subscribe</span>
+                        <span class="lang-ar">اشترك الآن</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 style="margin-bottom: 1.25rem;">
+                        <span class="lang-en">Dental Tools Hub</span>
+                        <span class="lang-ar">مركز أدوات الأسنان</span>
+                    </h4>
+                    <p>
+                        <span class="lang-en">Designed to support dental students and professionals with clean, high-performance, clinical tools and study templates.</span>
+                        <span class="lang-ar">صمم لمساعدة طلبة وأطباء الأسنان عبر أدوات تفاعلية سريعة، حاسبات طبية، وقوالب دراسية منظمة.</span>
+                    </p>
+                    <div class="social-links">
+                        <a href="https://instagram.com/llama.999639" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram Link">
+                            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                        <a href="mailto:info@dentaltoolshub.com" class="social-link" aria-label="Email Link">
+                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>
+                        <span class="lang-en">Quick Links</span>
+                        <span class="lang-ar">روابط سريعة</span>
+                    </h4>
+                    <ul>
+                        <li>
+                            <a href="./index.html">
+                                <span class="lang-en">Home</span>
+                                <span class="lang-ar">الرئيسية</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./blog.html">
+                                <span class="lang-en">Dental Blog</span>
+                                <span class="lang-ar">مدونة طب الأسنان</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./about.html">
+                                <span class="lang-en">About Developer</span>
+                                <span class="lang-ar">عن المطور</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./contact.html">
+                                <span class="lang-en">Contact Us</span>
+                                <span class="lang-ar">اتصل بنا</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>
+                        <span class="lang-en">Interactive Tools</span>
+                        <span class="lang-ar">الأدوات التفاعلية</span>
+                    </h4>
+                    <ul>
+                        <li>
+                            <a href="./chart.html">
+                                <span class="lang-en">Tooth Chart</span>
+                                <span class="lang-ar">مخطط الأسنان</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./eruption.html">
+                                <span class="lang-en">Eruption Calculator</span>
+                                <span class="lang-ar">حاسبة البزوغ</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./bmi.html">
+                                <span class="lang-en">Patient BMI Calculator</span>
+                                <span class="lang-ar">حاسبة كتلة الجسم للمريض</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./reminder.html">
+                                <span class="lang-en">Appointment Reminder</span>
+                                <span class="lang-ar">تذكير المواعيد</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./medical-form.html">
+                                <span class="lang-en">Medical History Form</span>
+                                <span class="lang-ar">نموذج التاريخ الطبي</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>
+                        <span class="lang-en">Google AdSense</span>
+                        <span class="lang-ar">جوجل أدسنس</span>
+                    </h4>
+                    <div style="border: 1px dashed var(--border-color); padding: 0.75rem; border-radius: 6px; font-size: 0.75rem; color: var(--text-muted); text-align: center;">
+                        <span>
+                            <span class="lang-en">Advertisement Placeholders</span>
+                            <span class="lang-ar">مساحة إعلانية افتراضية</span>
+                        </span>
+                        <div style="font-weight: 700; margin-top: 0.25rem;">
+                            <span class="lang-en">Inline Link Ads</span>
+                            <span class="lang-ar">إعلانات روابط مدمجة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    <span class="lang-en">&copy; 2026 Dental Tools Hub. Built with love for dental education. All rights reserved.</span>
+                    <span class="lang-ar">&copy; 2026 مركز أدوات الأسنان. تم التطوير لدعم تعليم الأسنان. جميع الحقوق محفوظة.</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shared Toast container -->
+    <div class="toast-container"></div>
+
+    <script src="./js/main.js"></script>
+</body>
+</html>

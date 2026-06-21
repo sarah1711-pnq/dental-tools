@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Medical History Form Generator | Dental Tools Hub</title>
+    <meta name="description" content="Generate and print a dental patient medical history form. Cover allergies, medical conditions, active medications, and dental history. Export as PDF or print.">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#0284c7">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%230284c7%22><path d=%22M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z%22/></svg>">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="no-print">
+        <div class="nav-container">
+            <a href="./index.html" class="logo">
+                <svg viewBox="0 0 512 512">
+                    <path d="M400 96c-18.4 0-33.8 11.2-41.5 27.2C338.9 108.6 308.2 96 272 96c-37.4 0-68.9 13.4-88.7 39.5-19.8-26.1-51.3-39.5-88.7-39.5-36.2 0-66.9 12.6-86.5 27.2C0.4 107.2-1.5 96-1.5 96v20.4c0 98.2 46.9 157.9 126.7 186.2 19 6.7 39.3 10.1 59.8 10.1 27.3 0 54.3-6.1 79-18.1v76.8c0 14.7 8.3 28.1 21.6 34.8l64 32c5.8 2.9 12.1 4.4 18.4 4.4 6.3 0 12.6-1.5 18.4-4.4l64-32c13.3-6.7 21.6-20.1 21.6-34.8v-76.8c24.7 12 51.7 18.1 79 18.1 20.5 0 40.8-3.4 59.8-10.1 79.8-28.3 126.7-88 126.7-186.2V96S513.6 107.2 400 96z"/>
+                </svg>
+                <span class="lang-en">Dental Tools Hub</span>
+                <span class="lang-ar">مركز أدوات الأسنان</span>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="./index.html" class="nav-link">
+                    <span class="lang-en">Home</span>
+                    <span class="lang-ar">الرئيسية</span>
+                </a></li>
+                <li class="dropdown">
+                    <a href="#" class="nav-link dropdown-toggle active">
+                        <span class="lang-en">Dental Tools</span>
+                        <span class="lang-ar">أدوات الأسنان</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="./chart.html" class="dropdown-item">
+                            <span class="lang-en">Tooth Numbering Chart</span>
+                            <span class="lang-ar">مخطط ترقيم الأسنان</span>
+                        </a></li>
+                        <li><a href="./eruption.html" class="dropdown-item">
+                            <span class="lang-en">Dental Eruption Calculator</span>
+                            <span class="lang-ar">حاسبة بزوغ الأسنان</span>
+                        </a></li>
+                        <li><a href="./bmi.html" class="dropdown-item">
+                            <span class="lang-en">BMI Calculator</span>
+                            <span class="lang-ar">حاسبة كتلة الجسم</span>
+                        </a></li>
+                        <li><a href="./reminder.html" class="dropdown-item">
+                            <span class="lang-en">Appointment Reminder</span>
+                            <span class="lang-ar">تذكير المواعيد</span>
+                        </a></li>
+                        <li><a href="./medical-form.html" class="dropdown-item active">
+                            <span class="lang-en">Medical History Form</span>
+                            <span class="lang-ar">نموذج التاريخ الطبي</span>
+                        </a></li>
+                    </ul>
+                </li>
+                <li><a href="./blog.html" class="nav-link">
+                    <span class="lang-en">Blog</span>
+                    <span class="lang-ar">المدونة</span>
+                </a></li>
+                <li><a href="./about.html" class="nav-link">
+                    <span class="lang-en">About</span>
+                    <span class="lang-ar">من نحن</span>
+                </a></li>
+                <li><a href="./contact.html" class="nav-link">
+                    <span class="lang-en">Contact</span>
+                    <span class="lang-ar">اتصل بنا</span>
+                </a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <!-- Language Switcher Selector -->
+                <select id="lang-switcher" class="lang-switcher-select" aria-label="Select Language">
+                    <option value="en">EN</option>
+                    <option value="ar">AR</option>
+                </select>
+
+                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Light/Dark Theme">
+                    <svg class="moon-icon" viewBox="0 0 24 24">
+                        <path d="M12.3 22h-.1c-5.5 0-10-4.5-10-10 0-4.8 3.5-9 8.3-9.9.5-.1 1 .3.9.8-.1.5-.6.9-1.1.8-3.7.4-6.4 3.7-6.1 7.5.3 3.4 3 6.1 6.4 6.4 3.8.3 7.1-2.4 7.5-6.1-.1-.5.3-1 .8-1.1.5-.1.9.3.8.9-.9 4.8-5.1 8.3-9.9 8.3z"/>
+                    </svg>
+                    <svg class="sun-icon" viewBox="0 0 24 24">
+                        <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.01c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- AdSense Leaderboard -->
+    <div class="container no-print">
+        <div class="ad-leaderboard">
+            <span>
+                <span class="lang-en">Advertisement</span>
+                <span class="lang-ar">إعلان</span>
+            </span>
+            <span class="lang-en">Google AdSense Leaderboard Placeholder</span>
+            <span class="lang-ar">مساحة إعلانية افتراضية لجوجل أدسنس</span>
+        </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="container">
+        <!-- Print Header Info (Hidden in web, visible in prints) -->
+        <div class="print-only" style="text-align: center; border-bottom: 2px solid #000; padding-bottom: 1.5rem; margin-bottom: 2rem;">
+            <h1 style="font-size: 20pt; font-weight: bold; margin-bottom: 0.25rem;">
+                <span class="lang-en">CONFIDENTIAL MEDICAL HISTORY</span>
+                <span class="lang-ar">نموذج السجل الطبي السري للمريض</span>
+            </h1>
+            <p style="font-size: 10pt; color: #444;">
+                <span class="lang-en">Clinic Patient Intake Record - Dental Tools Hub Template</span>
+                <span class="lang-ar">سجل البيانات الطبية والتشخيصية للمريض - نموذج عيادة الأسنان</span>
+            </p>
+        </div>
+
+        <div class="section-title-wrap no-print">
+            <h1 class="section-title">
+                <span class="lang-en">Patient Medical History Form</span>
+                <span class="lang-ar">نموذج التاريخ الطبي للمريض</span>
+            </h1>
+            <p class="section-subtitle">
+                <span class="lang-en">A digital, dynamic clinical intake form. Clear formatting optimized for printing or PDF exports.</span>
+                <span class="lang-ar">نموذج تسجيل بيانات صحية ديناميكي وتفاعلي. تنسيق نظيف مهيأ للطباعة الورقية أو الحفظ كملف PDF.</span>
+            </p>
+        </div>
+
+        <div class="tool-panel animate-fade-in" style="max-width: 900px; margin: 0 auto;">
+            <form id="medical-history-form">
+                <!-- Section 1: Patient Profile -->
+                <div class="form-section-title">
+                    <span class="lang-en">1. Patient Profile</span>
+                    <span class="lang-ar">1. ملف بيانات المريض الشخصية</span>
+                </div>
+                
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="pat-fullname">
+                            <span class="lang-en">Full Name</span>
+                            <span class="lang-ar">الاسم بالكامل</span>
+                        </label>
+                        <input type="text" id="pat-fullname" placeholder="Johnathan Doe / محمد أحمد" required>
+                    </div>
+                    <div class="form-grid-2" style="gap: 0.5rem; margin-bottom: 0;">
+                        <div class="form-group">
+                            <label for="pat-dob">
+                                <span class="lang-en">Date of Birth</span>
+                                <span class="lang-ar">تاريخ الميلاد</span>
+                            </label>
+                            <input type="date" id="pat-dob" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pat-gender">
+                                <span class="lang-en">Gender</span>
+                                <span class="lang-ar">الجنس</span>
+                            </label>
+                            <select id="pat-gender" required>
+                                <option value="" disabled selected>Select / اختر</option>
+                                <option value="Male">Male / ذكر</option>
+                                <option value="Female">Female / أنثى</option>
+                                <option value="Other">Other / آخر</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grid-2" style="margin-top: 1rem;">
+                    <div class="form-group">
+                        <label for="pat-phone">
+                            <span class="lang-en">Phone Number</span>
+                            <span class="lang-ar">رقم الهاتف</span>
+                        </label>
+                        <input type="text" id="pat-phone" placeholder="+1 (555) 019-2831" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pat-emergency">
+                            <span class="lang-en">Emergency Contact (Name & Phone)</span>
+                            <span class="lang-ar">جهة اتصال للطوارئ (الاسم ورقم الهاتف)</span>
+                        </label>
+                        <input type="text" id="pat-emergency" placeholder="Jane Doe - +1 (555) 019-2832" required>
+                    </div>
+                </div>
+
+                <div class="form-grid-2" style="margin-top: 1rem;">
+                    <div class="form-group">
+                        <label for="pat-physician">
+                            <span class="lang-en">Family Physician Name & Contact</span>
+                            <span class="lang-ar">اسم طبيب الأسرة وجهة التواصل</span>
+                        </label>
+                        <input type="text" id="pat-physician" placeholder="Dr. Robert Carter - +1 (555) 999-8888">
+                    </div>
+                </div>
+
+                <!-- Section 2: Dental History -->
+                <div class="form-section-title">
+                    <span class="lang-en">2. Dental History</span>
+                    <span class="lang-ar">2. السجل السريري للأسنان</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="dent-complaint">
+                        <span class="lang-en">Chief Dental Complaint (Reason for Visit)</span>
+                        <span class="lang-ar">الشكوى الرئيسية للأسنان (سبب الزيارة الحالية)</span>
+                    </label>
+                    <input type="text" id="dent-complaint" placeholder="e.g. Dull ache in lower left molar / ألم وتورم بالضرس السفلي" required>
+                </div>
+
+                <div class="form-grid-2" style="margin-top: 1rem;">
+                    <div class="form-group">
+                        <label for="dent-lastvisit">
+                            <span class="lang-en">Last Dental Visit / Radiographs</span>
+                            <span class="lang-ar">آخر زيارة لعيادة الأسنان / إجراء أشعة</span>
+                        </label>
+                        <select id="dent-lastvisit">
+                            <option value="Less than 6 months ago">Less than 6 months ago / قبل أقل من 6 أشهر</option>
+                            <option value="6 - 12 months ago">6 - 12 months ago / قبل 6 - 12 شهراً</option>
+                            <option value="1 - 2 years ago">1 - 2 years ago / قبل سنة إلى سنتين</option>
+                            <option value="More than 2 years ago">More than 2 years ago / قبل أكثر من سنتين</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="dent-bleeding">
+                            <span class="lang-en">Do your gums bleed during brushing or flossing?</span>
+                            <span class="lang-ar">هل تنزف لثتك أثناء تنظيف الأسنان بالفرشاة أو الخيط؟</span>
+                        </label>
+                        <select id="dent-bleeding">
+                            <option value="No">No / لا</option>
+                            <option value="Yes (Slightly)">Yes (Slightly) / نعم (بشكل خفيف)</option>
+                            <option value="Yes (Frequently)">Yes (Frequently) / نعم (بشكل متكرر مستمر)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Section 3: Medical Conditions Checklists -->
+                <div class="form-section-title">
+                    <span class="lang-en">3. Systemic Medical Conditions</span>
+                    <span class="lang-ar">3. الأمراض والأعراض الطبية العامة</span>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;" class="no-print">
+                    <span class="lang-en">Check all conditions that apply to your medical history. This is vital for prescription security and local anesthetic interactions.</span>
+                    <span class="lang-ar">يرجى تحديد جميع الحالات الطبية التي تعاني منها. هذه البيانات بالغة الأهمية لسلامة الوصفات الدوائية والتخدير الموضعي.</span>
+                </p>
+
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="cond-heart" value="Heart Disease / Murmur">
+                        <span class="lang-en">Heart Disease / Murmur</span>
+                        <span class="lang-ar">أمراض الصمامات / القلب</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="cond-hypertension" value="High Blood Pressure">
+                        <span class="lang-en">High Blood Pressure</span>
+                        <span class="lang-ar">ارتفاع ضغط الدم الشرياني</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="cond-bleeding" value="Bleeding Disorders / Blood Thinners">
+                        <span class="lang-en">Bleeding Disorders / Thinners</span>
+                        <span class="lang-ar">اضطراب سيولة / أدوية مسيلة للدم</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="cond-diabetes" value="Diabetes">
+                        <span class="lang-en">Diabetes</span>
+                        <span class="lang-ar">داء السكري (النوع 1 أو 2)</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="cond-kidney" value="Kidney / Liver Disease">
+                        <span class="lang-en">Kidney / Liver Disease</span>
+                        <span class="lang-ar">قصور الكلى أو الكبد</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="cond-asthma" value="Asthma / Respiratory Conditions">
+                        <span class="lang-en">Asthma / Respiratory</span>
+                        <span class="lang-ar">الربو / أمراض الجهاز التنفسي</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="cond-epilepsy" value="Epilepsy / Seizures">
+                        <span class="lang-en">Epilepsy / Seizures</span>
+                        <span class="lang-ar">الصرع / نوبات التشنج</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="cond-fainting" value="History of Fainting / Syncope">
+                        <span class="lang-en">Fainting / Syncope</span>
+                        <span class="lang-ar">الإغماء المتكرر / فقدان الوعي</span>
+                    </label>
+                    <label class="checkbox-label" id="female-only-group">
+                        <input type="checkbox" id="cond-pregnant" value="Pregnant / Nursing (Female Patients)">
+                        <span class="lang-en">Pregnant / Nursing</span>
+                        <span class="lang-ar">حامل / مرضعة طبيعية</span>
+                    </label>
+                </div>
+
+                <!-- Allergies Checklist -->
+                <div style="font-weight: 600; font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--text-secondary);">
+                    <span class="lang-en">Allergies Checklist:</span>
+                    <span class="lang-ar">قائمة التحسس الدوائي:</span>
+                </div>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="allergy-penicillin" value="Penicillin">
+                        <span class="lang-en">Penicillin Allergy</span>
+                        <span class="lang-ar">حساسية البنسلين</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="allergy-latex" value="Latex">
+                        <span class="lang-en">Latex Allergy</span>
+                        <span class="lang-ar">حساسية اللاتكس (المطاط الطبيعي)</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="allergy-local" value="Local Anesthetic">
+                        <span class="lang-en">Local Anesthetics</span>
+                        <span class="lang-ar">حساسية البنج (المخدر الموضعي)</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="allergy-aspirin" value="Aspirin">
+                        <span class="lang-en">Aspirin Allergy</span>
+                        <span class="lang-ar">حساسية الأسبرين</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="allergy-sulfa" value="Sulfa Drugs">
+                        <span class="lang-en">Sulfa Drugs</span>
+                        <span class="lang-ar">حساسية السلفا (المضادات الحيوية)</span>
+                    </label>
+                </div>
+
+                <!-- Textarea active meds -->
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label for="active-medications">
+                        <span class="lang-en">Active Medications (List all prescriptions, OTC drugs, and dietary supplements)</span>
+                        <span class="lang-ar">الأدوية والمكملات الحالية (اذكر جميع العلاجات والمكملات التي تتناولها حالياً)</span>
+                    </label>
+                    <textarea id="active-medications" rows="3" placeholder="e.g. Metformin 500mg, Lisinopril 10mg daily / أدوية الضغط أو السكري الحالية" style="width: 100%; border: 1px solid var(--border-color); border-radius: var(--border-radius); background-color: var(--bg-card); color: var(--text-primary); padding: 0.75rem; outline: none; font-family: inherit; font-size: 0.95rem; resize: vertical;"></textarea>
+                </div>
+
+                <!-- Signatures Section (Visible in print only) -->
+                <div class="print-only" style="margin-top: 3rem; display: flex; justify-content: space-between; gap: 4rem;">
+                    <div style="flex: 1; border-top: 1px solid #000; text-align: center; padding-top: 0.5rem; font-size: 10pt;">
+                        <span class="lang-en">Patient / Guardian Signature</span>
+                        <span class="lang-ar">توقيع المريض / ولي الأمر</span>
+                    </div>
+                    <div style="flex: 1; border-top: 1px solid #000; text-align: center; padding-top: 0.5rem; font-size: 10pt;">
+                        <span class="lang-en">Date</span>
+                        <span class="lang-ar">التاريخ</span>
+                    </div>
+                    <div style="flex: 1; border-top: 1px solid #000; text-align: center; padding-top: 0.5rem; font-size: 10pt;">
+                        <span class="lang-en">Dentist Signature (Reviewer)</span>
+                        <span class="lang-ar">توقيع طبيب الأسنان المراجع</span>
+                    </div>
+                </div>
+
+                <!-- Web buttons -->
+                <div class="no-print" style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button type="button" class="btn btn-secondary" id="clear-form-btn">
+                        <span class="lang-en">Clear Fields</span>
+                        <span class="lang-ar">تفريع الحقول</span>
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <svg style="width: 18px; height: 18px; fill: currentColor;" viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+                        <span class="lang-en">Print / Save as PDF</span>
+                        <span class="lang-ar">طباعة / حفظ كملف PDF</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="no-print">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 style="margin-bottom: 1.25rem;">
+                        <span class="lang-en">Dental Tools Hub</span>
+                        <span class="lang-ar">مركز أدوات الأسنان</span>
+                    </h4>
+                    <p>
+                        <span class="lang-en">Designed to support dental students and professionals with clean, high-performance, clinical tools and study templates.</span>
+                        <span class="lang-ar">صمم لمساعدة طلبة وأطباء الأسنان عبر أدوات تفاعلية سريعة، حاسبات طبية، وقوالب دراسية منظمة.</span>
+                    </p>
+                    <div class="social-links">
+                        <a href="https://instagram.com/llama.999639" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram Link">
+                            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                        <a href="mailto:info@dentaltoolshub.com" class="social-link" aria-label="Email Link">
+                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>
+                        <span class="lang-en">Quick Links</span>
+                        <span class="lang-ar">روابط سريعة</span>
+                    </h4>
+                    <ul>
+                        <li>
+                            <a href="./index.html">
+                                <span class="lang-en">Home</span>
+                                <span class="lang-ar">الرئيسية</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./blog.html">
+                                <span class="lang-en">Dental Blog</span>
+                                <span class="lang-ar">مدونة طب الأسنان</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./about.html">
+                                <span class="lang-en">About Developer</span>
+                                <span class="lang-ar">عن المطور</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./contact.html">
+                                <span class="lang-en">Contact Us</span>
+                                <span class="lang-ar">اتصل بنا</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>
+                        <span class="lang-en">Interactive Tools</span>
+                        <span class="lang-ar">الأدوات التفاعلية</span>
+                    </h4>
+                    <ul>
+                        <li>
+                            <a href="./chart.html">
+                                <span class="lang-en">Tooth Chart</span>
+                                <span class="lang-ar">مخطط الأسنان</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./eruption.html">
+                                <span class="lang-en">Eruption Calculator</span>
+                                <span class="lang-ar">حاسبة البزوغ</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./bmi.html">
+                                <span class="lang-en">Patient BMI Calculator</span>
+                                <span class="lang-ar">حاسبة كتلة الجسم للمريض</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./reminder.html">
+                                <span class="lang-en">Appointment Reminder</span>
+                                <span class="lang-ar">تذكير المواعيد</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./medical-form.html">
+                                <span class="lang-en">Medical History Form</span>
+                                <span class="lang-ar">نموذج التاريخ الطبي</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>
+                        <span class="lang-en">Google AdSense</span>
+                        <span class="lang-ar">جوجل أدسنس</span>
+                    </h4>
+                    <div style="border: 1px dashed var(--border-color); padding: 0.75rem; border-radius: 6px; font-size: 0.75rem; color: var(--text-muted); text-align: center;">
+                        <span>
+                            <span class="lang-en">Advertisement Placeholders</span>
+                            <span class="lang-ar">مساحة إعلانية افتراضية</span>
+                        </span>
+                        <div style="font-weight: 700; margin-top: 0.25rem;">
+                            <span class="lang-en">Inline Link Ads</span>
+                            <span class="lang-ar">إعلانات روابط مدمجة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    <span class="lang-en">&copy; 2026 Dental Tools Hub. Built with love for dental education. All rights reserved.</span>
+                    <span class="lang-ar">&copy; 2026 مركز أدوات الأسنان. تم التطوير لدعم تعليم الأسنان. جميع الحقوق محفوظة.</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="./js/main.js"></script>
+    <script src="./js/medical-form.js"></script>
+</body>
+</html>

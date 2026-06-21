@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Reminder Generator | Dental Tools Hub</title>
+    <meta name="description" content="Generate customized, professional patient appointment reminders. Copy text instantly or send directly via WhatsApp and Email to reduce clinic no-shows.">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#0284c7">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%230284c7%22><path d=%22M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z%22/></svg>">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="nav-container">
+            <a href="./index.html" class="logo">
+                <svg viewBox="0 0 512 512">
+                    <path d="M400 96c-18.4 0-33.8 11.2-41.5 27.2C338.9 108.6 308.2 96 272 96c-37.4 0-68.9 13.4-88.7 39.5-19.8-26.1-51.3-39.5-88.7-39.5-36.2 0-66.9 12.6-86.5 27.2C0.4 107.2-1.5 96-1.5 96v20.4c0 98.2 46.9 157.9 126.7 186.2 19 6.7 39.3 10.1 59.8 10.1 27.3 0 54.3-6.1 79-18.1v76.8c0 14.7 8.3 28.1 21.6 34.8l64 32c5.8 2.9 12.1 4.4 18.4 4.4 6.3 0 12.6-1.5 18.4-4.4l64-32c13.3-6.7 21.6-20.1 21.6-34.8v-76.8c24.7 12 51.7 18.1 79 18.1 20.5 0 40.8-3.4 59.8-10.1 79.8-28.3 126.7-88 126.7-186.2V96S513.6 107.2 400 96z"/>
+                </svg>
+                <span class="lang-en">Dental Tools Hub</span>
+                <span class="lang-ar">مركز أدوات الأسنان</span>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="./index.html" class="nav-link">
+                    <span class="lang-en">Home</span>
+                    <span class="lang-ar">الرئيسية</span>
+                </a></li>
+                <li class="dropdown">
+                    <a href="#" class="nav-link dropdown-toggle active">
+                        <span class="lang-en">Dental Tools</span>
+                        <span class="lang-ar">أدوات الأسنان</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="./chart.html" class="dropdown-item">
+                            <span class="lang-en">Tooth Numbering Chart</span>
+                            <span class="lang-ar">مخطط ترقيم الأسنان</span>
+                        </a></li>
+                        <li><a href="./eruption.html" class="dropdown-item">
+                            <span class="lang-en">Dental Eruption Calculator</span>
+                            <span class="lang-ar">حاسبة بزوغ الأسنان</span>
+                        </a></li>
+                        <li><a href="./bmi.html" class="dropdown-item">
+                            <span class="lang-en">BMI Calculator</span>
+                            <span class="lang-ar">حاسبة كتلة الجسم</span>
+                        </a></li>
+                        <li><a href="./reminder.html" class="dropdown-item active">
+                            <span class="lang-en">Appointment Reminder</span>
+                            <span class="lang-ar">تذكير المواعيد</span>
+                        </a></li>
+                        <li><a href="./medical-form.html" class="dropdown-item">
+                            <span class="lang-en">Medical History Form</span>
+                            <span class="lang-ar">نموذج التاريخ الطبي</span>
+                        </a></li>
+                    </ul>
+                </li>
+                <li><a href="./blog.html" class="nav-link">
+                    <span class="lang-en">Blog</span>
+                    <span class="lang-ar">المدونة</span>
+                </a></li>
+                <li><a href="./about.html" class="nav-link">
+                    <span class="lang-en">About</span>
+                    <span class="lang-ar">من نحن</span>
+                </a></li>
+                <li><a href="./contact.html" class="nav-link">
+                    <span class="lang-en">Contact</span>
+                    <span class="lang-ar">اتصل بنا</span>
+                </a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <!-- Language Switcher Selector -->
+                <select id="lang-switcher" class="lang-switcher-select" aria-label="Select Language">
+                    <option value="en">EN</option>
+                    <option value="ar">AR</option>
+                </select>
+
+                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Light/Dark Theme">
+                    <svg class="moon-icon" viewBox="0 0 24 24">
+                        <path d="M12.3 22h-.1c-5.5 0-10-4.5-10-10 0-4.8 3.5-9 8.3-9.9.5-.1 1 .3.9.8-.1.5-.6.9-1.1.8-3.7.4-6.4 3.7-6.1 7.5.3 3.4 3 6.1 6.4 6.4 3.8.3 7.1-2.4 7.5-6.1-.1-.5.3-1 .8-1.1.5-.1.9.3.8.9-.9 4.8-5.1 8.3-9.9 8.3z"/>
+                    </svg>
+                    <svg class="sun-icon" viewBox="0 0 24 24">
+                        <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.01c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- AdSense Leaderboard -->
+    <div class="container no-print">
+        <div class="ad-leaderboard">
+            <span>
+                <span class="lang-en">Advertisement</span>
+                <span class="lang-ar">إعلان</span>
+            </span>
+            <span class="lang-en">Google AdSense Leaderboard Placeholder</span>
+            <span class="lang-ar">مساحة إعلانية افتراضية لراية جوجل أدسنس</span>
+        </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="container">
+        <div class="section-title-wrap">
+            <h1 class="section-title">
+                <span class="lang-en">Appointment Reminder Generator</span>
+                <span class="lang-ar">مولد تذكير المواعيد</span>
+            </h1>
+            <p class="section-subtitle">
+                <span class="lang-en">Generate patient scheduling reminders. Speed up patient communication and prevent no-shows.</span>
+                <span class="lang-ar">توليد رسائل تذكير بالمواعيد لتسهيل التواصل مع المرضى والحد من تخلفهم عن المواعيد.</span>
+            </p>
+        </div>
+
+        <div class="tool-layout animate-fade-in">
+            <!-- Left Side Panel: Inputs form -->
+            <div class="tool-panel">
+                <form id="reminder-form" style="display: flex; flex-direction: column; gap: 1.25rem;">
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="pat-name">
+                                <span class="lang-en">Patient Name</span>
+                                <span class="lang-ar">اسم المريض</span>
+                            </label>
+                            <input type="text" id="pat-name" placeholder="John Doe / أحمد محمد" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="clinic-name">
+                                <span class="lang-en">Clinic Name</span>
+                                <span class="lang-ar">اسم العيادة</span>
+                            </label>
+                            <input type="text" id="clinic-name" placeholder="Apex Dental Clinic / عيادة النخبة" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="apt-date">
+                                <span class="lang-en">Appointment Date</span>
+                                <span class="lang-ar">تاريخ الموعد</span>
+                            </label>
+                            <input type="date" id="apt-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="apt-time">
+                                <span class="lang-en">Appointment Time</span>
+                                <span class="lang-ar">وقت الموعد</span>
+                            </label>
+                            <input type="time" id="apt-time" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="doc-name">
+                                <span class="lang-en">Dentist / Specialist</span>
+                                <span class="lang-ar">طبيب الأسنان المعالج</span>
+                            </label>
+                            <input type="text" id="doc-name" placeholder="Dr. Sarah Jenkins / د. سارة أحمد">
+                        </div>
+                        <div class="form-group">
+                            <label for="procedure-select">
+                                <span class="lang-en">Procedure Type</span>
+                                <span class="lang-ar">نوع الإجراء الطبي</span>
+                            </label>
+                            <select id="procedure-select">
+                                <option value="Routine Cleaning & Checkup">Dental Cleaning / تنظيف وتلميع الأسنان</option>
+                                <option value="Cavity Filling">Composite Filling / حشو تجميلي للأسنان</option>
+                                <option value="Root Canal Treatment">Root Canal Therapy / علاج عصب سن</option>
+                                <option value="Tooth Extraction">Simple Extraction / خلع سن بسيط</option>
+                                <option value="Orthodontic Evaluation">Orthodontic Adjustment / فحص أو شد تقويم</option>
+                                <option value="General Consultation">Oral Consultation / استشارة وفحص عام</option>
+                                <option value="custom">Custom Procedure... / إجراء مخصص...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Custom input field hidden by default -->
+                    <div class="form-group" id="custom-procedure-group" style="display: none;">
+                        <label for="custom-procedure">
+                            <span class="lang-en">Custom Procedure Details</span>
+                            <span class="lang-ar">تفاصيل الإجراء المخصص</span>
+                        </label>
+                        <input type="text" id="custom-procedure" placeholder="e.g. Crown Prep / تحضير وتصوير تاج سن">
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="clinic-phone">
+                                <span class="lang-en">Clinic Phone / Contact</span>
+                                <span class="lang-ar">هاتف العيادة للتواصل</span>
+                            </label>
+                            <input type="text" id="clinic-phone" placeholder="+1 (555) 123-4567" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reminder-tone">
+                                <span class="lang-en">Tone of Message</span>
+                                <span class="lang-ar">أسلوب صياغة الرسالة</span>
+                            </label>
+                            <select id="reminder-tone">
+                                <option value="professional" selected>Standard (Professional) / أسلوب رسمي</option>
+                                <option value="casual">Casual (Friendly) / أسلوب ودي لطيف</option>
+                                <option value="urgent">Urgent (Pre-Op Instructions) / أسلوب عاجل وهام</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="margin-top: 0.5rem;">
+                        <span class="lang-en">Generate Message</span>
+                        <span class="lang-ar">توليد نص التذكير</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right Side Sidebar: Preview bubble and clipboard copying -->
+            <div class="tool-sidebar">
+                <div class="tooth-details-card" style="background-color: var(--bg-card); display: flex; flex-direction: column; gap: 1rem;">
+                    <h3 style="font-size: 1.1rem; color: var(--color-primary);">
+                        <span class="lang-en">Live Message Preview</span>
+                        <span class="lang-ar">معاينة الرسالة الحية</span>
+                    </h3>
+                    
+                    <div class="reminder-preview" id="preview-container">
+                        <div class="reminder-text" id="reminder-output-text">
+                            <span class="lang-en">Fill out the patient details form and click 'Generate Message' to preview and export the reminder text.</span>
+                            <span class="lang-ar">يرجى تعبئة نموذج البيانات ثم النقر على زر 'توليد نص التذكير' لمعاينة وتصدير الرسالة.</span>
+                        </div>
+                        <div class="reminder-actions" id="action-buttons-wrap" style="display: none;">
+                            <button class="btn btn-secondary btn-sm" id="copy-clipboard-btn" style="flex: 1;">
+                                <svg style="width: 16px; height: 16px; fill: currentColor;" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                                <span class="lang-en">Copy</span>
+                                <span class="lang-ar">نسخ النص</span>
+                            </button>
+                            <button class="btn btn-accent btn-sm" id="whatsapp-btn" style="flex: 1;">
+                                <svg style="width: 16px; height: 16px; fill: currentColor;" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.817 9.817 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.139 8.139 0 0 1 2.41 5.82c0 4.52-3.68 8.2-8.2 8.2-1.44 0-2.85-.38-4.09-1.11l-.29-.17-3.05.8.82-2.97-.19-.3a8.15 8.15 0 0 1-1.25-4.34c0-4.52 3.68-8.2 8.2-8.2zm-1.89 3.42c-.22 0-.46.06-.66.24-.2.18-.76.74-.76 1.82 0 1.08.79 2.12.9 2.27.11.15 1.52 2.33 3.71 3.28.52.22.93.36 1.25.46.52.17 1 .14 1.37.09.42-.06 1.28-.52 1.46-1.03.18-.51.18-.94.12-1.03-.06-.09-.2-.15-.42-.26-.22-.11-1.28-.63-1.48-.7-.2-.07-.34-.11-.49.11-.15.22-.58.73-.71.88-.13.15-.26.17-.48.06a6.11 6.11 0 0 1-1.79-1.1c-.5-.45-.84-.99-.94-1.16-.1-.17-.01-.26.08-.37.08-.09.18-.22.28-.33.09-.11.13-.19.19-.32.06-.13.03-.24-.01-.35-.04-.11-.49-1.18-.67-1.62-.18-.43-.37-.37-.51-.38h-.38z"/></svg>
+                                <span class="lang-en">WhatsApp</span>
+                                <span class="lang-ar">واتساب</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ad Rectangle Slot -->
+                <div class="ad-rectangle no-print">
+                    <span>
+                        <span class="lang-en">Advertisement</span>
+                        <span class="lang-ar">إعلان</span>
+                    </span>
+                    <span class="lang-en">Google AdSense MPU Placeholder</span>
+                    <span class="lang-ar">مساحة إعلانية افتراضية لجوجل أدسنس</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 style="margin-bottom: 1.25rem;">
+                        <span class="lang-en">Dental Tools Hub</span>
+                        <span class="lang-ar">مركز أدوات الأسنان</span>
+                    </h4>
+                    <p>
+                        <span class="lang-en">Designed to support dental students and professionals with clean, high-performance, clinical tools and study templates.</span>
+                        <span class="lang-ar">صمم لمساعدة طلبة وأطباء الأسنان عبر أدوات تفاعلية سريعة، حاسبات طبية، وقوالب دراسية منظمة.</span>
+                    </p>
+                    <div class="social-links">
+                        <a href="https://instagram.com/llama.999639" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram Link">
+                            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                        <a href="mailto:info@dentaltoolshub.com" class="social-link" aria-label="Email Link">
+                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>
+                        <span class="lang-en">Quick Links</span>
+                        <span class="lang-ar">روابط سريعة</span>
+                    </h4>
+                    <ul>
+                        <li>
+                            <a href="./index.html">
+                                <span class="lang-en">Home</span>
+                                <span class="lang-ar">الرئيسية</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./blog.html">
+                                <span class="lang-en">Dental Blog</span>
+                                <span class="lang-ar">مدونة طب الأسنان</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./about.html">
+                                <span class="lang-en">About Developer</span>
+                                <span class="lang-ar">عن المطور</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./contact.html">
+                                <span class="lang-en">Contact Us</span>
+                                <span class="lang-ar">اتصل بنا</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>
+                        <span class="lang-en">Interactive Tools</span>
+                        <span class="lang-ar">الأدوات التفاعلية</span>
+                    </h4>
+                    <ul>
+                        <li>
+                            <a href="./chart.html">
+                                <span class="lang-en">Tooth Chart</span>
+                                <span class="lang-ar">مخطط الأسنان</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./eruption.html">
+                                <span class="lang-en">Eruption Calculator</span>
+                                <span class="lang-ar">حاسبة البزوغ</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./bmi.html">
+                                <span class="lang-en">Patient BMI Calculator</span>
+                                <span class="lang-ar">حاسبة كتلة الجسم للمريض</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./reminder.html">
+                                <span class="lang-en">Appointment Reminder</span>
+                                <span class="lang-ar">تذكير المواعيد</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./medical-form.html">
+                                <span class="lang-en">Medical History Form</span>
+                                <span class="lang-ar">نموذج التاريخ الطبي</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>
+                        <span class="lang-en">Google AdSense</span>
+                        <span class="lang-ar">جوجل أدسنس</span>
+                    </h4>
+                    <div style="border: 1px dashed var(--border-color); padding: 0.75rem; border-radius: 6px; font-size: 0.75rem; color: var(--text-muted); text-align: center;">
+                        <span>
+                            <span class="lang-en">Advertisement Placeholders</span>
+                            <span class="lang-ar">مساحة إعلانية افتراضية</span>
+                        </span>
+                        <div style="font-weight: 700; margin-top: 0.25rem;">
+                            <span class="lang-en">Inline Link Ads</span>
+                            <span class="lang-ar">إعلانات روابط مدمجة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    <span class="lang-en">&copy; 2026 Dental Tools Hub. Built with love for dental education. All rights reserved.</span>
+                    <span class="lang-ar">&copy; 2026 مركز أدوات الأسنان. تم التطوير لدعم تعليم الأسنان. جميع الحقوق محفوظة.</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="./js/main.js"></script>
+    <script src="./js/reminder.js"></script>
+</body>
+</html>
